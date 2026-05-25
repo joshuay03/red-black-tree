@@ -50,7 +50,7 @@ to note that the benchmarks do not take into account the self-balancing nature o
 ### Sort and iterate 10,000 elements
 
 ```ruby
-require 'benchmark/ips'
+require "benchmark/ips"
 
 Work = Struct.new :min_latency, keyword_init: true
 
@@ -86,26 +86,26 @@ Benchmark.ips do |x|
   x.compare!
 end
 
-#=> ruby 4.0.3 (2026-04-21 revision 85ddef263a) +YJIT +PRISM [arm64-darwin23]
+#=> ruby 4.0.5 (2026-05-20 revision 64336ffd0e) +YJIT +PRISM [arm64-darwin23]
 #=> Warming up --------------------------------------
 #=>         RedBlackTree     1.000 i/100ms
 #=> Array (gradual sort)     1.000 i/100ms
-#=>  Array (single sort)    81.000 i/100ms
+#=>  Array (single sort)    88.000 i/100ms
 #=> Calculating -------------------------------------
-#=>         RedBlackTree     12.170 (± 8.2%) i/s   (82.17 ms/i) -     61.000 in   5.023274s
-#=> Array (gradual sort)      0.208 (± 0.0%) i/s     (4.82 s/i) -      2.000 in   9.632733s
-#=>  Array (single sort)    815.762 (± 1.2%) i/s    (1.23 ms/i) -      4.131k in   5.064788s
+#=>         RedBlackTree     16.106 (± 0.0%) i/s   (62.09 ms/i) -     81.000 in   5.029225s
+#=> Array (gradual sort)      0.235 (± 0.0%) i/s     (4.25 s/i) -      2.000 in   8.507957s
+#=>  Array (single sort)    886.474 (± 1.8%) i/s    (1.13 ms/i) -      4.488k in   5.062752s
 #=> 
 #=> Comparison:
-#=>  Array (single sort):      815.8 i/s
-#=>         RedBlackTree:       12.2 i/s - 67.03x  slower
-#=> Array (gradual sort):        0.2 i/s - 3928.64x  slower
+#=>  Array (single sort):      886.5 i/s
+#=>         RedBlackTree:       16.1 i/s - 55.04x  slower
+#=> Array (gradual sort):        0.2 i/s - 3771.04x  slower
 ```
 
 ### Sort and search 10,000 elements
 
 ```ruby
-require 'benchmark/ips'
+require "benchmark/ips"
 
 Work = Struct.new :min_latency, keyword_init: true
 
@@ -156,34 +156,26 @@ Benchmark.ips do |x|
   x.compare!
 end
 
-#=> ruby 4.0.3 (2026-04-21 revision 85ddef263a) +YJIT +PRISM [arm64-darwin23]
+#=> ruby 4.0.5 (2026-05-20 revision 64336ffd0e) +YJIT +PRISM [arm64-darwin23]
 #=> Warming up --------------------------------------
-#=>  RedBlackTree#search     3.000 i/100ms
-#=> Array#find (gradual sort)
-#=>                          1.000 i/100ms
-#=> Array#find (single sort)
-#=>                         79.000 i/100ms
-#=> Array#bsearch (gradual sort)
-#=>                          1.000 i/100ms
-#=> Array#bsearch (single sort)
-#=>                         87.000 i/100ms
+#=>          RedBlackTree#search     3.000 i/100ms
+#=>    Array#find (gradual sort)     1.000 i/100ms
+#=>     Array#find (single sort)    84.000 i/100ms
+#=> Array#bsearch (gradual sort)     1.000 i/100ms
+#=>  Array#bsearch (single sort)    95.000 i/100ms
 #=> Calculating -------------------------------------
-#=>  RedBlackTree#search     32.188 (± 6.2%) i/s   (31.07 ms/i) -    162.000 in   5.051229s
-#=> Array#find (gradual sort)
-#=>                           0.207 (± 0.0%) i/s     (4.83 s/i) -      2.000 in   9.651532s
-#=> Array#find (single sort)
-#=>                         809.310 (± 3.8%) i/s    (1.24 ms/i) -      4.108k in   5.084020s
-#=> Array#bsearch (gradual sort)
-#=>                           0.205 (± 0.0%) i/s     (4.88 s/i) -      2.000 in   9.753754s
-#=> Array#bsearch (single sort)
-#=>                         857.497 (± 1.0%) i/s    (1.17 ms/i) -      4.350k in   5.073414s
+#=>          RedBlackTree#search     39.110 (± 2.6%) i/s   (25.57 ms/i) -    198.000 in   5.062672s
+#=>    Array#find (gradual sort)      0.236 (± 0.0%) i/s     (4.24 s/i) -      2.000 in   8.471965s
+#=>     Array#find (single sort)    855.532 (± 1.5%) i/s    (1.17 ms/i) -      4.284k in   5.007411s
+#=> Array#bsearch (gradual sort)      0.237 (± 0.0%) i/s     (4.23 s/i) -      2.000 in   8.456356s
+#=>  Array#bsearch (single sort)    945.266 (± 4.9%) i/s    (1.06 ms/i) -      4.750k in   5.025042s
 #=> 
 #=> Comparison:
-#=> Array#bsearch (single sort):      857.5 i/s
-#=> Array#find (single sort):      809.3 i/s - 1.06x  slower
-#=>  RedBlackTree#search:       32.2 i/s - 26.64x  slower
-#=> Array#find (gradual sort):        0.2 i/s - 4138.00x  slower
-#=> Array#bsearch (gradual sort):        0.2 i/s - 4181.79x  slower
+#=>  Array#bsearch (single sort):      945.3 i/s
+#=>     Array#find (single sort):      855.5 i/s - 1.10x  slower
+#=>          RedBlackTree#search:       39.1 i/s - 24.17x  slower
+#=> Array#bsearch (gradual sort):        0.2 i/s - 3996.75x  slower
+#=>    Array#find (gradual sort):        0.2 i/s - 4004.13x  slower
 ```
 
 ## WIP Features
